@@ -1,0 +1,168 @@
+{
+	"info": {
+		"_postman_id": "586340d2-b08b-489f-bd8d-d86434e1f756",
+		"name": "Vito - Batch 13",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50897469",
+		"_collection_link": "https://mygit-tono-9282544.postman.co/workspace/74d02431-7129-44f8-8f7a-7628a1bdec45/collection/50897469-586340d2-b08b-489f-bd8d-d86434e1f756?action=share&source=collection_link&creator=50897469"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"password\": \"admin\",\n    \"username\":\"admin\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/login",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST - Add Users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"pm.test(\"Body matches message & username\", function () {",
+							"    let jsonData = pm.response.json();",
+							"    ",
+							"    let message = jsonData.message;",
+							"    let username = jsonData.username;",
+							"    pm.expect(message, \"Message field missing\").to.exist;",
+							"    pm.expect(username, \"Username field missing\").to.exist;",
+							"",
+							"    pm.expect(message).to.include(\"User successfully added, Hi \");",
+							"    pm.expect(message).to.include(username);",
+							"});",
+							"",
+							"pm.test(\"Response time is less than 500ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(500);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzY2MDIzODE2LCJleHAiOjE3NjYwMjc0MTZ9.kiavqBHUj92zEAxywEpK7RnVCuw1_Gn9HZlbHVC_H54",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"mulyaa\",\n  \"age\": 62\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/add-user/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"add-user",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET - List User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"3rd Username is Hayatun & Age < 35\", function(){",
+							"    let jsonData = pm.response.json();",
+							"    pm.expect(jsonData.users[2].username).to.eql(\"Hayatun\");",
+							"    pm.expect(jsonData.users[2].age).to.lessThanOrEqual(35);",
+							"})",
+							"",
+							"pm.test(\"Response time is less than 500ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(500);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzY2MDIzODE2LCJleHAiOjE3NjYwMjc0MTZ9.kiavqBHUj92zEAxywEpK7RnVCuw1_Gn9HZlbHVC_H54",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/users/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "https://belajar-bareng.onrender.com",
+			"type": "default"
+		}
+	]
+}
